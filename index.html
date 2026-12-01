@@ -2,15 +2,24 @@
 <html><!-- wraps everything -->
     <head>
         <style>
-            
+
 body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Row that holds cards side by side and wraps on small screens */
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 24px 0;
+}
+
 .flip-card {
-  background-color: transparent;
+  flex: 0 0 300px;
   width: 300px;
   height: 300px;
+  background-color: transparent;
   perspective: 1000px;
 }
 
@@ -22,6 +31,7 @@ body {
   transition: transform 0.6s;
   transform-style: preserve-3d;
   box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+  border-radius: 8px;
 }
 
 /* Replace the old :hover rule with this */
@@ -31,15 +41,51 @@ body {
 
 .flip-card-front, .flip-card-back {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  overflow: hidden;
 }
 
+/* Front: fills the card, centers the title, and keeps long titles inside */
+.flip-card-front {
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
 
+.flip-card-front h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* Back: scrolls inside the card if the text is long */
 .flip-card-back {
   transform: rotateY(180deg);
+  background-color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.flip-card-back p {
+  margin: 6px 0;
 }
 </style>
 
@@ -52,13 +98,14 @@ body {
         <p class = " max-w-lg">Hello! I'm Shanaya, a high school student who loves building practical, efficient tools. From recommendation engines, to graph-based modeling, to on device AI systems, I'm always looking for ways to make complex systems feel simple to use. In this portfolio are a few projects I've built, broken, and iterated on recently, with the thought process behind them!  </p> <!-- Paragraph -->
         <h2 class = "text-cyan-900 text-3xl font-bold">Projects</h2>
 
+        <div class="card-row">
           <div class="flip-card" onclick="this.classList.toggle('flipped')">
   <div class="flip-card-inner">
     <div class="flip-card-front">
         <h1>VSAE Recommendation Engine</h1>
     </div>
     <div class="flip-card-back">
-      <p>A music recommendation tool designed to help choir students discover repertoire for OMEA Solo & Ensemble competitions. Built around a specialized repertoire database, the application helps connect singers with pieces suited to their interests and needs. Deployed both as a independent Streamlit application, and within the Aves Choir web interface for students.</p> 
+      <p>A music recommendation tool designed to help choir students discover repertoire for OMEA Solo & Ensemble competitions. Built around a specialized repertoire database, the application helps connect singers with pieces suited to their interests and needs. Deployed both as an independent Streamlit application, and within the Aves Choir web interface for students.</p> 
       <p class = "underline"><a href='https://github.com/SP02028/VSAE-Recommendations'>Repository Link</a></p>
       <p class = "underline"><a href='https://vsae-recommendations.streamlit.app/'>App Link</a></p>
     </div>
@@ -76,10 +123,11 @@ body {
     </div>
   </div>
 </div>
-   
+        </div>
      
         <h2 class = "text-cyan-900 text-3xl font-bold">Research</h2>
 
+        <div class="card-row">
   <div class="flip-card" onclick="this.classList.toggle('flipped')">
   <div class="flip-card-inner">
     <div class="flip-card-front">
@@ -106,15 +154,13 @@ body {
   </div>
 </div>
 
-
-
   <div class="flip-card" onclick="this.classList.toggle('flipped')">
   <div class="flip-card-inner">
     <div class="flip-card-front">
         <h1>Choral Cover Song Identification: A Real-World Dataset and Classical-vs-Zero-Shot Evaluation</h1>
     </div>
     <div class="flip-card-back">
-      <p> An independent computational music research project investigating the identification of choral covers of musical works. Using recordings from the Aves Choir archive (2005-2026), the project develops a real-world evaluation dataset and compares classical approavhes with zero-shot methods for identifying shared musical works. Submitted to ICASSP 2027 and currently under review.</p> 
+      <p> An independent computational music research project investigating the identification of choral covers of musical works. Using recordings from the Aves Choir archive (2005-2026), the project develops a real-world evaluation dataset and compares classical approaches with zero-shot methods for identifying shared musical works. Submitted to ICASSP 2027 and currently under review.</p> 
       <p class = "underline"><a href='https://drive.google.com/file/d/1sEu7YtNah7h5P7O4QuiQJ2wi_BDnT2Jr/view?usp=sharing'>Paper Link</a></p>
     </div>
   </div>
@@ -131,19 +177,8 @@ body {
     </div>
   </div>
 </div>
+        </div>
   
         <h2 class = "text-cyan-900 text-3xl font-bold">Contact Me</h2>
         <div class = "card bg-white p-4 rounded-lg shadow-lg max-w-sm center">
-             <img src = 'https://media.licdn.com/dms/image/v2/D5603AQEWxjBV2-p3NA/profile-displayphoto-shrink_100_100/B56ZwCZJ_sKsAU-/0/1769566675354?e=1797465600&v=beta&t=aEBTvJ2v97ExPfoLl4EqMb-XZYfRYjzE6JR-2Qgvg5g' alt = 'Shanaya Pal' width = '100' height = '100' class = "rounded-lg shoadow-lg mt-4">
-             <h1>Shanaya Pal</h1>
-               <div style="margin: 24px 0;">
-                <p> Email: <a href='mailto: palshanaya09@gmail.com'> palshanaya09@gmail.com </a> </p>
-                <a href="https://www.linkedin.com/in/shanaya-pal-004281361/"><i class="fa fa-linkedin"></i></a>  
-                <a href="https://github.com/SP02028"><i class="fa fa-github"></i></a>
-  </div>
-        </div>
-        
-       
-       
-    </body>
-</html>
+             <img src = 'https://media.licdn.com/dms/image/v2/D5603AQEWxjBV2-p3NA/profile-displayphoto-shrink_100_100/B56ZwCZJ_sKsAU-/0/1769566675354?e=1797465600&v=beta&t=aEBTvJ2v97ExPfoLl4EqMb-XZYfRYjzE6JR-2Qgvg5g' alt = 'Shanaya Pal' width = '100' height = '100' class =
