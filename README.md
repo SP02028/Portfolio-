@@ -1,13 +1,26 @@
-This is my portfolio!
-#How its made#
 
-It's made using tailwind and html.
 
-#Project contents#
+**# Shanaya Pal | Maker Portfolio
 
-I have pages for my projects, research and contact, each with descriptions. 
+A personal portfolio site showcasing my projects and research in computer science,
+algorithmic problem-solving, and applied AI.
 
-#Access#
+**Live site:** # Shanaya Pal | Maker Portfolio
 
-You can access it at the following link: https://sp02028.github.io/Portfolio-/
+A personal portfolio site showcasing my projects and research in computer science,
+algorithmic problem-solving, and applied AI.
+
+You can access it at: https://sp02028.github.io/Portfolio-/
+## Built With
+
+- HTML and [Tailwind CSS](https://tailwindcss.com) (via the browser CDN)
+- [Font Awesome](https://fontawesome.com) icons
+
+## Running Locally
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/SP02028/[repo-name].git
+   ```
+2. Open `index.html` in your browser.
 
