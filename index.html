@@ -1,307 +1,289 @@
 <!DOCTYPE html>
-<html><!-- wraps everything -->
-    <head>
-        <style>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shanaya Pal | Maker Portfolio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Flip mechanics that Tailwind alone doesn't cover cleanly */
+    .flip-card { perspective: 1200px; cursor: pointer; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .face-back { transform: rotateY(180deg); }
+    .flip-card:focus-visible .flip-inner { outline: 3px solid #2dd4bf; outline-offset: 4px; border-radius: 1rem; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased">
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* Row that holds cards side by side and wraps on small screens */
-.card-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin: 24px 0;
-}
-
-.flip-card {
-  flex: 0 0 300px;
-  width: 300px;
-  height: 300px;
-  background-color: transparent;
-  perspective: 1000px;
-}
-
-.flip-card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
-  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
-  border-radius: 8px;
-}
-
-/* Replace the old :hover rule with this */
-.flip-card.flipped .flip-card-inner {
-  transform: rotateY(180deg);
-}
-
-.flip-card-front, .flip-card-back {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  border-radius: 8px;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  overflow: hidden;
-}
-
-/* Front: fills the card, centers the title, and keeps long titles inside */
-.flip-card-front {
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-
-.flip-card-front h1 {
-  margin: 0;
-  font-size: 1.4rem;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  hyphens: auto;
-}
-
-/* Back: scrolls inside the card if the text is long */
-.flip-card-back {
-  transform: rotateY(180deg);
-  background-color: #f1f5f9;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 16px;
-  overflow-y: auto;
-  overflow-wrap: anywhere;
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-.flip-card-back p {
-  margin: 6px 0;
-}
-</style>
-
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-        <title> Shanaya's Maker Portfolio</title> <!-- Info about the page, visitors don't see this --> 
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    </head>
-    <body class = "bg-gradient-to-r from-gray-400 to-slate-300 p-8"> 
-        <h1 class = "text-sky-950 text-5xl font-bold p-10"> Shanaya's Maker Portfolio </h1>
-        <h2 class = "text-cyan-900 text-3xl font-bold mt-8">About Me</h2> <!-- Big heading -->
-        <p class = " max-w-lg">          Hello! I'm Shanaya, a high school student who has a strong interest in computer science and algorithmic problem-solving. I enjoy tackling problems that require creative reasoning and technical precision. From recommendation engines, to graph-based modeling, to AI tools built to optimize existing workflows, I'm dedicated to improving structure and efficiency in all my projects. In this portfolio, you'll find a selection of my recent work, along with insights into my thought process and the challenges I faced while building these projects.
- </p> <!-- Paragraph -->
-        <h2 class = "text-cyan-900 text-3xl font-bold">Projects</h2>
-
-        <div class="card-row">
-          <div class="flip-card" onclick="this.classList.toggle('flipped')">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-        <h1>VSAE Recommendation Engine</h1>
-                <img src = "VSAE.png" alt = "VSAE recommendation engine results" width = "100" height = "100">
-
+  <!-- HERO -->
+  <header class="bg-gradient-to-br from-slate-900 via-sky-950 to-cyan-900 text-white">
+    <div class="mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <p class="text-sm font-semibold uppercase tracking-widest text-teal-300">Maker Portfolio</p>
+      <h1 class="mt-3 text-5xl md:text-6xl font-bold tracking-tight">Shanaya Pal</h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-300">
+        High school student focused on computer science, algorithmic problem-solving,
+        and tools that make existing workflows more efficient.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#projects" class="rounded-full bg-teal-400 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-teal-300 transition">View Projects</a>
+        <a href="#contact" class="rounded-full border border-white/30 px-5 py-2.5 text-sm font-semibold hover:bg-white/10 transition">Contact Me</a>
+      </div>
     </div>
-    <div class="flip-card-back">
-      <h3>Description</h3>
-      <p>A music recommendation tool designed to help choir students discover repertoire for OMEA Solo & Ensemble competitions. Built around a specialized repertoire database, the application helps connect singers with pieces suited to their interests and needs. Deployed both as an independent Streamlit application, and within the Aves Choir web interface for students.</p> 
-      <h3>Main Takeaways</h3>
-      <li>
-        <ul>Many of the features used for similarity were subjective, so I had to learn how to translate those into measurable metrics.</ul>
-        <ul> Initially, I was using one dimensional simliarity metrics, such as Cosine Similarity and Euclidean Distance. However, I learned that this was not effective due to the mulitple simliarity factors, contributing to my decision to use Personalized PageRank.</ul>
-        <ul> When Streamlit proved to be incompatible with the choir's tech stack, I had to find an alternative solution. On the fly, I had to learn how to implement my project in JavaScript, teaching me adaptability.</ul>
-      </li>
-      <h3>Links</h3>
-      <p class = "underline"><a href='https://github.com/SP02028/VSAE-Recommendations'>Repository Link</a></p>
-      <p class = "underline"><a href='https://vsae-recommendations.streamlit.app/'>App Link</a></p>
-    </div>
-  </div>
-</div>
+  </header>
 
-  <div class="flip-card" onclick="this.classList.toggle('flipped')">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-        <h1>USACO Solutions</h1>
-                <img src = "usaco.png" alt = "USACO Solutions implementation" width = "100" height = "100">
+  <main class="mx-auto max-w-6xl px-6">
 
-    </div>
-    <div class="flip-card-back">
-      <h3>Description</h3>
-      <p>A collection of my solutions to problems from the USA Computing Olympiad (USACO), written completely in Java to address the lack of available source code for practicing competitive programming in that language. The problems explore algorithmic problem-solving across topics in data structures and algorithms.</p> 
-      <h3>Key Takeaways</h3>
-      <li>
-        <ul> I learned how to implement a variety of algorithms and data structures, such as Graph Traversal, Binary Search and Prefix Sums.</ul>
-        <ul> I learned how to analyze the time and space complexity of my solutions, and how to optimize them for efficiency.</ul>
-      <h3>Links</h3>
-      <p class = "underline"><a href='https://github.com/SP02028/USACO-Solutions'>Repository Link</a></p>
-    </div>
-  </div>
-</div>
+    <!-- ABOUT -->
+    <section id="about" class="-mt-12 rounded-2xl bg-white p-8 md:p-10 shadow-lg shadow-slate-900/5">
+      <h2 class="text-2xl font-bold text-slate-900">About Me</h2>
+      <div class="mt-4 h-1 w-12 rounded bg-teal-400"></div>
+      <p class="mt-6 leading-relaxed text-slate-600 max-w-3xl">
+        Hello! I'm Shanaya, a high school student with a strong interest in computer science and
+        algorithmic problem-solving. I enjoy tackling problems that require creative reasoning and
+        technical precision. From recommendation engines to graph-based modeling to AI tools that
+        optimize existing workflows, I'm dedicated to improving structure and efficiency in everything
+        I build. Below you'll find a selection of my recent work, along with insights into my thought
+        process and the challenges I faced along the way.
+      </p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="mt-20">
+      <div class="mb-8">
+        <h2 class="text-3xl font-bold text-slate-900">Projects</h2>
+        <p class="mt-2 text-slate-500">Applications and competition solutions I've built from scratch.</p>
+      </div>
+
+      <div class="grid gap-7 sm:grid-cols-2">
+
+        <!-- VSAE -->
+        <div class="flip-card h-[480px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+          <div class="flip-inner">
+            <div class="face bg-white shadow-md flex flex-col">
+              <img src="VSAE.png" alt="VSAE recommendation engine results" class="h-48 w-full object-cover bg-slate-200">
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Recommendation Engine</span>
+                  <h3 class="mt-2 text-xl font-bold text-slate-900">VSAE Recommendation Engine</h3>
+                </div>
+                <span class="text-xs font-medium text-slate-400">Click to flip →</span>
+              </div>
+            </div>
+            <div class="face face-back bg-gradient-to-br from-slate-900 to-cyan-900 text-slate-200 p-6 overflow-y-auto text-sm leading-relaxed">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-teal-300">Description</h4>
+              <p class="mt-2">A music recommendation tool that helps choir students discover repertoire for OMEA Solo &amp; Ensemble competitions. Built around a specialized repertoire database, it connects singers with pieces that suit their interests and needs. Deployed as a standalone Streamlit app and within the Aves Choir web interface.</p>
+
+              <h4 class="mt-5 text-xs font-semibold uppercase tracking-wider text-teal-300">Main Takeaways</h4>
+              <ul class="mt-2 list-disc space-y-2 pl-5">
+                <li>Many similarity features were subjective, so I had to translate them into measurable metrics.</li>
+                <li>Single-dimension metrics like cosine similarity and Euclidean distance weren't enough, which led me to Personalized PageRank.</li>
+                <li>When Streamlit proved incompatible with the choir's tech stack, I learned JavaScript on the fly and rebuilt the project.</li>
+              </ul>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <a href="https://github.com/SP02028/VSAE-Recommendations" onclick="event.stopPropagation()" class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold hover:bg-teal-400 hover:text-slate-900 transition">Repository</a>
+                <a href="https://vsae-recommendations.streamlit.app/" onclick="event.stopPropagation()" class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold hover:bg-teal-400 hover:text-slate-900 transition">Live App</a>
+              </div>
+            </div>
+          </div>
         </div>
-     
-        <h2 class = "text-cyan-900 text-3xl font-bold">Research</h2>
-        <img src = "docker.png" alt = "DockRepair methodology" width = "100" height = "100">
 
-        <div class="card-row">
-  <div class="flip-card" onclick="this.classList.toggle('flipped')">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-        <h1>DockRepair Evaluating Safe Abstention in Agentic Docker Compose Remediation</h1>
-    </div>
-    <div class="flip-card-back">
-      <p> Docker Compose can bring a group of containers
-up, but it does not determine why two running services cannot
-communicate or whether a broad repair is justified. DockRepair is
-a deterministic system for repairing declared Docker Compose
-dependencies. It compares the Compose configuration with the live
-Docker state, searches for a low-risk repair, and checks the result
-after every action. When a caller cannot reach an otherwise
-healthy target, DockRepair runs small connection checks before
-changing the deployment. If the evidence does not support a safe
-repair, it stops and reports the problem. Twelve dependency
-failures were tested on a single-host Docker environment, with ten
-repetitions of each failure. DockRepair restored all 70 trials with a
-repair inside its action set and safely stopped in all 50 trials outside
-that set. Docker Compose reconciliation and a state-only version of
-the planner each restored 60 of 70 repairable trials and safely
-stopped in none of the 50 remaining trials. A companion
-comparison with the Antigravity agent restored 69 of 70 repairable
-trials but safely stopped in 27 of 50 remaining trials. DockRepair
-averaged 7.2 seconds and used no model tokens. The results are
-limited to the tested failure types, but they show that checking the
-failed dependency and knowing when to stop can make automated
-recovery safer. Presented at MIT URTC and accepted for a Spotlight presentation at the NeurIPS AABA4ET Workshop.</p> 
-      <h3>Key Takeaways</h3>
-      <li>
-        <ul>
-          Abstention is a key part of safe AI systems, and DockRepair shows that it plays a significant role in the context of automated system repair. By checking the failed dependency and knowing when to stop, DockRepair was able to make automated recovery safer than other approaches.
-        </ul>
-        <ul> This project idea was one we initially dismissed due to our doubt about its efficacy. This showed us the power of experimentation and iterative development, and not to dismiss ideas too early.</ul>
-      </li>
+        <!-- USACO -->
+        <div class="flip-card h-[480px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+          <div class="flip-inner">
+            <div class="face bg-white shadow-md flex flex-col">
+              <img src="usaco.png" alt="USACO Solutions implementation" class="h-48 w-full object-cover bg-slate-200">
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Competitive Programming</span>
+                  <h3 class="mt-2 text-xl font-bold text-slate-900">USACO Solutions</h3>
+                </div>
+                <span class="text-xs font-medium text-slate-400">Click to flip →</span>
+              </div>
+            </div>
+            <div class="face face-back bg-gradient-to-br from-slate-900 to-cyan-900 text-slate-200 p-6 overflow-y-auto text-sm leading-relaxed">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-teal-300">Description</h4>
+              <p class="mt-2">My solutions to problems from the USA Computing Olympiad (USACO), written entirely in Java to fill a gap in available source code for competitive programming in that language.</p>
 
-      <h3>Links</h3>
-      <p class = "underline"><a href='https://drive.google.com/file/d/1QeHjduO0HqZk9yox7E48S0HOVUlyBo7e/view?usp=sharing'>NeurIPS AABA4ET Paper Link</a></p>
-      <p class = "underline"><a href='https://drive.google.com/file/d/1yvrEwFDTado2HTf-NAUPjHrADr_FQXqj/view?usp=sharing'>MIT URTC Paper Link</a></p>
-    </div>
-  </div>
-</div>
+              <h4 class="mt-5 text-xs font-semibold uppercase tracking-wider text-teal-300">Key Takeaways</h4>
+              <ul class="mt-2 list-disc space-y-2 pl-5">
+                <li>I implemented graph traversal, binary search, prefix sums, and other core data structures and algorithms.</li>
+                <li>I learned to analyze time and space complexity and optimize solutions for efficiency.</li>
+              </ul>
 
-<div class="flip-card" onclick="this.classList.toggle('flipped')">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-        <h1>Selective On-Device File Routing over User-Defined Taxonomies (State AI)</h1>
-        <img src = "file.png" alt = "StateAI methodology" width = "100" height = "100">
-    </div>
-    <div class="flip-card-back">
-      <h3>Description</h3>
-      <p>
-        People organize files around projects, classes,
-clients, and personal habits. That makes file organization difficult
-for systems trained on fixed category lists. StateAI is a local file
-router that compares a file's semantic record with the descriptions
-and examples of folders in one workspace. It can leave a file
-unresolved when no folder fits. On the locked T1 evaluation of 419
-tasks with reference labels supplied by workspace owners, StateAI
-reached 0.8878 action accuracy and 0.9020 abstention F1. An
-untuned MiniLM given the same virtual-none option and frozen
-
-margin scored 0.5370 and never abstained. Larger language-
-model backends were more accurate, with Claude at 0.9523. In a
-
-separate same-host profile, StateAI averaged 21.69 ms per task,
-while four local Ollama models ranged from 1.25 to 4.77 s. Those
-runtimes use different accelerators. StateAI offers a compact local
-alternative with no external routing API call.
-        Developed through MIT Beaver Works Summer Institute's Cog*Works program.</p> 
-      <h3>Main Takeaways</h3>
-      <li>
-        <ul>When analyzing the data, StateAI clearly outperformed in speed, but matched in accuracy. This showed that to have substantial growth, the system does not need to outperform in every aspect, but rather have substantial performance in key areas.</ul>
-        <ul>State based representation was much quicker and less memory intensive than state of the art computer vision models, due to its direct encoding.</ul>
-      </li>
-    <h3>Links</h3>
-      <p class = "underline"><a href='https://drive.google.com/file/d/18fEN1cTD4FRjeac_lVROer9xokiAOtXB/view?usp=sharing'>NeurIPS ODI Paper Link</a></p>
-      <p class = "underline"><a href='https://drive.google.com/file/d/1O7DX4X5gtHqinijeDGZ3U7j10llWWvtD/view?usp=sharing'>MIT URTC Paper Link</a></p>
-    </div>
-  </div>
-</div>
-
-  <div class="flip-card" onclick="this.classList.toggle('flipped')">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-        <h1>Choral Cover Song Identification: A Real-World Dataset and Classical-vs-Zero-Shot Evaluation</h1>
-        <img src = "choral.png" alt = "Choral Cover Song Methodology" width = "100" height = "100">
-    </div>
-    <div class="flip-card-back">
-      <h3>Description</h3>
-      <p> Cover Song Identification is well studied for pop, jazz and
-rock music, but choral and ensemble vocal music remains
-untested despite real, understudied performance variation.
-Using real world, longitudinal, multi-performance choral
-recordings, both a classical evaluation using a chroma vector
-representation coupled with a DTW pipeline with OTI, and a
-zero-shot pretrained embedding were performed to determine
-if existing findings from previous literature hold. These were
-evaluated using recall@k across multiple configurations and
-clip lengths, with statistical significance testing. Where the
-best performing DTW reached 23.7% at recall@1, MERT
-
-reached 59.6%, substantially outperforming the classical ap-
-proach. Additionally, multiple previous findings from the
-
-literature were disproved: the correlation distance was found
-to be outperformed by the cosine distance, and adjusting
-global constraints produced no measurable difference, though
-this uniformity may itself warrant further investigation. This
-establishes a first empirical basis for choral CSI and shows
-pop-cover design choices do not transfer uniformly. Submitted to ICASSP 2027 and currently under review.</p> 
-      <h3>Main Takeaways</h3>
-      <li>
-      <ul> By seeing the difference in performance between the classical and zero-shot approaches, I was able to understand the limitations of traditional methods and the potential of deep learning techniques.</ul>
-     <ul> The variance in results between the pop and choral datasets highlights the need for domain-specific approaches in music information retrieval, and the general power of dataset context within deep-learning.</ul>
-       </li>
-     <h3>Links</h3>
-      <p class = "underline"><a href='https://drive.google.com/file/d/1sEu7YtNah7h5P7O4QuiQJ2wi_BDnT2Jr/view?usp=sharing'>Paper Link</a></p>
-    </div>
-  </div>
-</div>
-
-          <div class="flip-card" onclick="this.classList.toggle('flipped')">
-  <div class="flip-card-inner">
-    <div class="flip-card-front">
-        <h1>Graph Theoretic Analysis of School Transportation Infrastructure </h1>
-        <img src = "bridge.png" alt = "Bride algorithmic analysis" width = "100" height = "100">
-    </div>
-    <div class="flip-card-back">
-      <h3>Description</h3>
-      <p> An independent investigation fueled by my own struggles with transportation bottlenecks in my local area. I used Neo4j to model the road network in my hometown, and used Betweenness Centrality, PageRank and Eigenvector Centrality to analyze what roads would cause the most disruption in the event of a closure.</p>
-      <h3>Main Takeaways</h3>
-      <li>
-     <ul> I had to learn how to use Neo4j and Cypher, and how to model a real-world road network as a graph. Obtaining this data was a challenge in itself, and I ended up having to manually construct the starting spreadsheet. </ul>
-      <ul> I also had to learn how to interpret the results of the graph analysis, and how to communicate my findings effectively.</ul>
-      <h3>Links</h3>
-      </li>
-      <p class = "underline"><a href='https://medium.datadriveninvestor.com/when-one-bridge-closes-the-city-does-too-c5fa24c09894'>Article Link</a></p>
-    </div>
-  </div>
-</div>
+              <div class="mt-5 flex flex-wrap gap-2">
+                <a href="https://github.com/SP02028/USACO-Solutions" onclick="event.stopPropagation()" class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold hover:bg-teal-400 hover:text-slate-900 transition">Repository</a>
+              </div>
+            </div>
+          </div>
         </div>
-  
-        <h2 class = "text-cyan-900 text-3xl font-bold">Contact Me</h2>
-        <div class = "card bg-white p-4 rounded-lg shadow-lg max-w-sm center">
-             <img src="profile.jpg" alt="Shanaya Pal" width="100" height="100" class="rounded-lg shadow-lg mt-4">
-             <h1>Shanaya Pal</h1>
-               <div style="margin: 24px 0;">
-                <p> Email: <a href='mailto: palshanaya09@gmail.com'> palshanaya09@gmail.com </a> </p>
-                <a href="https://www.linkedin.com/in/shanaya-pal-004281361/"><i class="fa-brands fa-linkedin"></i></a>  
-                <a href="https://github.com/SP02028"><i class="fa-brands fa-github"></i></a>
-  </div>
+
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="mt-20">
+      <div class="mb-8">
+        <h2 class="text-3xl font-bold text-slate-900">Research</h2>
+        <p class="mt-2 text-slate-500">Papers and studies in automated systems, file organization, and music information retrieval.</p>
+      </div>
+
+      <div class="grid gap-7 sm:grid-cols-2">
+
+        <!-- DockRepair -->
+        <div class="flip-card h-[480px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+          <div class="flip-inner">
+            <div class="face bg-white shadow-md flex flex-col">
+              <img src="docker.png" alt="DockRepair methodology" class="h-48 w-full object-cover bg-slate-200">
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">AI Safety · Systems</span>
+                  <h3 class="mt-2 text-xl font-bold text-slate-900">DockRepair: Evaluating Safe Abstention in Agentic Docker Compose Remediation</h3>
+                </div>
+                <span class="text-xs font-medium text-slate-400">Click to flip →</span>
+              </div>
+            </div>
+            <div class="face face-back bg-gradient-to-br from-slate-900 to-cyan-900 text-slate-200 p-6 overflow-y-auto text-sm leading-relaxed">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-teal-300">Description</h4>
+              <p class="mt-2">DockRepair is a deterministic system for repairing declared Docker Compose dependencies. It compares the Compose configuration with live Docker state, searches for a low-risk repair, and checks the result after every action. If the evidence doesn't support a safe repair, it stops and reports the problem.</p>
+              <p class="mt-3">Across twelve dependency failures (ten repetitions each), it restored all 70 repairable trials and safely stopped in all 50 outside its action set. It averaged 7.2 seconds and used no model tokens.</p>
+
+              <h4 class="mt-5 text-xs font-semibold uppercase tracking-wider text-teal-300">Key Takeaways</h4>
+              <ul class="mt-2 list-disc space-y-2 pl-5">
+                <li>Knowing when to stop is a key part of safe automated repair. Checking the failed dependency made recovery safer than the alternatives.</li>
+                <li>I initially dismissed this idea over doubts about its efficacy. Experimenting showed me not to discard ideas too early.</li>
+              </ul>
+
+              <p class="mt-4 text-xs text-teal-200/80">Presented at MIT URTC · Spotlight, NeurIPS AABA4ET Workshop</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a href="https://drive.google.com/file/d/1QeHjduO0HqZk9yox7E48S0HOVUlyBo7e/view?usp=sharing" onclick="event.stopPropagation()" class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold hover:bg-teal-400 hover:text-slate-900 transition">NeurIPS Paper</a>
+                <a href="https://drive.google.com/file/d/1yvrEwFDTado2HTf-NAUPjHrADr_FQXqj/view?usp=sharing" onclick="event.stopPropagation()" class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold hover:bg-teal-400 hover:text-slate-900 transition">MIT URTC Paper</a>
+              </div>
+            </div>
+          </div>
         </div>
-       
-    </body>
-</html>
+
+        <!-- StateAI -->
+        <div class="flip-card h-[480px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+          <div class="flip-inner">
+            <div class="face bg-white shadow-md flex flex-col">
+              <img src="file.png" alt="StateAI methodology" class="h-48 w-full object-cover bg-slate-200">
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">On-Device AI</span>
+                  <h3 class="mt-2 text-xl font-bold text-slate-900">Selective On-Device File Routing (StateAI)</h3>
+                </div>
+                <span class="text-xs font-medium text-slate-400">Click to flip →</span>
+              </div>
+            </div>
+            <div class="face face-back bg-gradient-to-br from-slate-900 to-cyan-900 text-slate-200 p-6 overflow-y-auto text-sm leading-relaxed">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-teal-300">Description</h4>
+              <p class="mt-2">StateAI is a local file router for user-defined folder taxonomies. It compares a file's semantic record with the descriptions and examples of each folder, and it can leave a file unresolved when no folder fits.</p>
+              <p class="mt-3">On a locked evaluation of 419 tasks, it reached 0.8878 action accuracy and 0.9020 abstention F1, averaging 21.69 ms per task. That's a compact, local alternative with no external API calls.</p>
+
+              <h4 class="mt-5 text-xs font-semibold uppercase tracking-wider text-teal-300">Main Takeaways</h4>
+              <ul class="mt-2 list-disc space-y-2 pl-5">
+                <li>StateAI was much faster than the alternatives while matching their accuracy. Strength in key areas can matter more than winning every metric.</li>
+                <li>A state-based representation was far lighter than state-of-the-art computer vision models because it encodes information directly.</li>
+              </ul>
+
+              <p class="mt-4 text-xs text-teal-200/80">Developed through MIT Beaver Works Summer Institute's Cog*Works program</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a href="https://drive.google.com/file/d/18fEN1cTD4FRjeac_lVROer9xokiAOtXB/view?usp=sharing" onclick="event.stopPropagation()" class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold hover:bg-teal-400 hover:text-slate-900 transition">NeurIPS Paper</a>
+                <a href="https://drive.google.com/file/d/1O7DX4X5gtHqinijeDGZ3U7j10llWWvtD/view?usp=sharing" onclick="event.stopPropagation()" class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold hover:bg-teal-400 hover:text-slate-900 transition">MIT URTC Paper</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Choral CSI -->
+        <div class="flip-card h-[480px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+          <div class="flip-inner">
+            <div class="face bg-white shadow-md flex flex-col">
+              <img src="choral.png" alt="Choral cover song identification methodology" class="h-48 w-full object-cover bg-slate-200">
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Music Information Retrieval</span>
+                  <h3 class="mt-2 text-xl font-bold text-slate-900">Choral Cover Song Identification</h3>
+                </div>
+                <span class="text-xs font-medium text-slate-400">Click to flip →</span>
+              </div>
+            </div>
+            <div class="face face-back bg-gradient-to-br from-slate-900 to-cyan-900 text-slate-200 p-6 overflow-y-auto text-sm leading-relaxed">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-teal-300">Description</h4>
+              <p class="mt-2">Cover song identification is well studied for pop, jazz, and rock, but choral music had never been tested. Using longitudinal, multi-performance recordings, I compared a classical pipeline (chroma vectors with DTW and OTI) against a zero-shot pretrained embedding.</p>
+              <p class="mt-3">The best DTW configuration reached 23.7% recall@1, while MERT reached 59.6%. Several pop-derived findings also didn't transfer, such as cosine distance outperforming correlation distance.</p>
+
+              <h4 class="mt-5 text-xs font-semibold uppercase tracking-wider text-teal-300">Main Takeaways</h4>
+              <ul class="mt-2 list-disc space-y-2 pl-5">
+                <li>Comparing classical and zero-shot methods showed me both the limits of traditional approaches and the potential of deep learning.</li>
+                <li>The gap between pop and choral results highlights the need for domain-specific approaches in music information retrieval.</li>
+              </ul>
+
+              <p class="mt-4 text-xs text-teal-200/80">Submitted to ICASSP 2027, currently under review</p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a href="https://drive.google.com/file/d/1sEu7YtNah7h5P7O4QuiQJ2wi_BDnT2Jr/view?usp=sharing" onclick="event.stopPropagation()" class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold hover:bg-teal-400 hover:text-slate-900 transition">Paper</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bridge / Graph -->
+        <div class="flip-card h-[480px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+          <div class="flip-inner">
+            <div class="face bg-white shadow-md flex flex-col">
+              <img src="bridge.png" alt="Bridge algorithmic analysis" class="h-48 w-full object-cover bg-slate-200">
+              <div class="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-teal-600">Graph Analysis</span>
+                  <h3 class="mt-2 text-xl font-bold text-slate-900">School Transportation Infrastructure</h3>
+                </div>
+                <span class="text-xs font-medium text-slate-400">Click to flip →</span>
+              </div>
+            </div>
+            <div class="face face-back bg-gradient-to-br from-slate-900 to-cyan-900 text-slate-200 p-6 overflow-y-auto text-sm leading-relaxed">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-teal-300">Description</h4>
+              <p class="mt-2">An independent investigation sparked by my own experience with transportation bottlenecks in my hometown. I modeled the local road network in Neo4j and used Betweenness Centrality, PageRank, and Eigenvector Centrality to find which roads would cause the most disruption if closed.</p>
+
+              <h4 class="mt-5 text-xs font-semibold uppercase tracking-wider text-teal-300">Main Takeaways</h4>
+              <ul class="mt-2 list-disc space-y-2 pl-5">
+                <li>I learned Neo4j and Cypher and how to model a real road network as a graph. Getting the data was a challenge, and I built the starting spreadsheet by hand.</li>
+                <li>I learned to interpret graph analysis results and communicate them clearly.</li>
+              </ul>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <a href="https://medium.datadriveninvestor.com/when-one-bridge-closes-the-city-does-too-c5fa24c09894" onclick="event.stopPropagation()" class="rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold hover:bg-teal-400 hover:text-slate-900 transition">Read the Article</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mt-20 mb-20">
+      <div class="mb-8">
+        <h2 class="text-3xl font-bold text-slate-900">Contact Me</h2>
