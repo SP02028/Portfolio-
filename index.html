@@ -96,7 +96,8 @@ body {
     <body class = "bg-gradient-to-r from-gray-400 to-slate-300 p-8"> 
         <h1 class = "text-sky-950 text-5xl font-bold p-10"> Shanaya's Maker Portfolio </h1>
         <h2 class = "text-cyan-900 text-3xl font-bold mt-8">About Me</h2> <!-- Big heading -->
-        <p class = " max-w-lg">Hello! I'm Shanaya, a high school student who loves building practical, efficient tools. From recommendation engines, to graph-based modeling, to on device AI systems, I'm always looking for ways to make complex systems feel simple to use. In this portfolio are a few projects I've built, broken, and iterated on recently, with the thought process behind them!  </p> <!-- Paragraph -->
+        <p class = " max-w-lg">          Hello! I'm Shanaya, a high school student who has a strong interest in computer science and algorithmic problem-solving. I enjoy tackling problems that require creative reasoning and technical precision. From recommendation engines, to graph-based modeling, to AI tools built to optimize existing workflows, I'm dedicated to improving structure and efficiency in all my projects. In this portfolio, you'll find a selection of my recent work, along with insights into my thought process and the challenges I faced while building these projects.
+ </p> <!-- Paragraph -->
         <h2 class = "text-cyan-900 text-3xl font-bold">Projects</h2>
 
         <div class="card-row">
@@ -104,9 +105,19 @@ body {
   <div class="flip-card-inner">
     <div class="flip-card-front">
         <h1>VSAE Recommendation Engine</h1>
+                <img src = "VSAE.png" alt = "VSAE recommendation engine results" width = "100" height = "100">
+
     </div>
     <div class="flip-card-back">
+      <h3>Description</h3>
       <p>A music recommendation tool designed to help choir students discover repertoire for OMEA Solo & Ensemble competitions. Built around a specialized repertoire database, the application helps connect singers with pieces suited to their interests and needs. Deployed both as an independent Streamlit application, and within the Aves Choir web interface for students.</p> 
+      <h3>Main Takeaways</h3>
+      <li>
+        <ul>Many of the features used for similarity were subjective, so I had to learn how to translate those into measurable metrics.</ul>
+        <ul> Initially, I was using one dimensional simliarity metrics, such as Cosine Similarity and Euclidean Distance. However, I learned that this was not effective due to the mulitple simliarity factors, contributing to my decision to use Personalized PageRank.</ul>
+        <ul> When Streamlit proved to be incompatible with the choir's tech stack, I had to find an alternative solution. On the fly, I had to learn how to implement my project in JavaScript, teaching me adaptability.</ul>
+      </li>
+      <h3>Links</h3>
       <p class = "underline"><a href='https://github.com/SP02028/VSAE-Recommendations'>Repository Link</a></p>
       <p class = "underline"><a href='https://vsae-recommendations.streamlit.app/'>App Link</a></p>
     </div>
@@ -117,9 +128,17 @@ body {
   <div class="flip-card-inner">
     <div class="flip-card-front">
         <h1>USACO Solutions</h1>
+                <img src = "usaco.png" alt = "USACO Solutions implementation" width = "100" height = "100">
+
     </div>
     <div class="flip-card-back">
+      <h3>Description</h3>
       <p>A collection of my solutions to problems from the USA Computing Olympiad (USACO), written completely in Java to address the lack of available source code for practicing competitive programming in that language. The problems explore algorithmic problem-solving across topics in data structures and algorithms.</p> 
+      <h3>Key Takeaways</h3>
+      <li>
+        <ul> I learned how to implement a variety of algorithms and data structures, such as Graph Traversal, Binary Search and Prefix Sums.</ul>
+        <ul> I learned how to analyze the time and space complexity of my solutions, and how to optimize them for efficiency.</ul>
+      <h3>Links</h3>
       <p class = "underline"><a href='https://github.com/SP02028/USACO-Solutions'>Repository Link</a></p>
     </div>
   </div>
@@ -127,6 +146,7 @@ body {
         </div>
      
         <h2 class = "text-cyan-900 text-3xl font-bold">Research</h2>
+        <img src = "docker.png" alt = "DockRepair methodology" width = "100" height = "100">
 
         <div class="card-row">
   <div class="flip-card" onclick="this.classList.toggle('flipped')">
@@ -135,7 +155,37 @@ body {
         <h1>DockRepair Evaluating Safe Abstention in Agentic Docker Compose Remediation</h1>
     </div>
     <div class="flip-card-back">
-      <p>A collaborative research project investigating how autonomous coding agents can safely diagnose and recover from Docker Compose failures. DockRepair uses symbolic state representations, active diagnosis, constrained repairs, and external verification to determine when a system can safely recover—and when it should abstain. Presented at MIT URTC and accepted for a Spotlight presentation at the NeurIPS AABA4ET Workshop.</p> 
+      <p> Docker Compose can bring a group of containers
+up, but it does not determine why two running services cannot
+communicate or whether a broad repair is justified. DockRepair is
+a deterministic system for repairing declared Docker Compose
+dependencies. It compares the Compose configuration with the live
+Docker state, searches for a low-risk repair, and checks the result
+after every action. When a caller cannot reach an otherwise
+healthy target, DockRepair runs small connection checks before
+changing the deployment. If the evidence does not support a safe
+repair, it stops and reports the problem. Twelve dependency
+failures were tested on a single-host Docker environment, with ten
+repetitions of each failure. DockRepair restored all 70 trials with a
+repair inside its action set and safely stopped in all 50 trials outside
+that set. Docker Compose reconciliation and a state-only version of
+the planner each restored 60 of 70 repairable trials and safely
+stopped in none of the 50 remaining trials. A companion
+comparison with the Antigravity agent restored 69 of 70 repairable
+trials but safely stopped in 27 of 50 remaining trials. DockRepair
+averaged 7.2 seconds and used no model tokens. The results are
+limited to the tested failure types, but they show that checking the
+failed dependency and knowing when to stop can make automated
+recovery safer. Presented at MIT URTC and accepted for a Spotlight presentation at the NeurIPS AABA4ET Workshop.</p> 
+      <h3>Key Takeaways</h3>
+      <li>
+        <ul>
+          Abstention is a key part of safe AI systems, and DockRepair shows that it plays a significant role in the context of automated system repair. By checking the failed dependency and knowing when to stop, DockRepair was able to make automated recovery safer than other approaches.
+        </ul>
+        <ul> This project idea was one we initially dismissed due to our doubt about its efficacy. This showed us the power of experimentation and iterative development, and not to dismiss ideas too early.</ul>
+      </li>
+
+      <h3>Links</h3>
       <p class = "underline"><a href='https://drive.google.com/file/d/1QeHjduO0HqZk9yox7E48S0HOVUlyBo7e/view?usp=sharing'>NeurIPS AABA4ET Paper Link</a></p>
       <p class = "underline"><a href='https://drive.google.com/file/d/1yvrEwFDTado2HTf-NAUPjHrADr_FQXqj/view?usp=sharing'>MIT URTC Paper Link</a></p>
     </div>
@@ -146,9 +196,35 @@ body {
   <div class="flip-card-inner">
     <div class="flip-card-front">
         <h1>Selective On-Device File Routing over User-Defined Taxonomies (State AI)</h1>
+        <img src = "file.png" alt = "StateAI methodology" width = "100" height = "100">
     </div>
     <div class="flip-card-back">
-      <p>A collaborative research project developing an AI-assisted file organization system that routes files into user-defined folder structures while supporting selective abstention. Developed through MIT Beaver Works Summer Institute's CogWorks program.</p> 
+      <h3>Description</h3>
+      <p>
+        People organize files around projects, classes,
+clients, and personal habits. That makes file organization difficult
+for systems trained on fixed category lists. StateAI is a local file
+router that compares a file's semantic record with the descriptions
+and examples of folders in one workspace. It can leave a file
+unresolved when no folder fits. On the locked T1 evaluation of 419
+tasks with reference labels supplied by workspace owners, StateAI
+reached 0.8878 action accuracy and 0.9020 abstention F1. An
+untuned MiniLM given the same virtual-none option and frozen
+
+margin scored 0.5370 and never abstained. Larger language-
+model backends were more accurate, with Claude at 0.9523. In a
+
+separate same-host profile, StateAI averaged 21.69 ms per task,
+while four local Ollama models ranged from 1.25 to 4.77 s. Those
+runtimes use different accelerators. StateAI offers a compact local
+alternative with no external routing API call.
+        Developed through MIT Beaver Works Summer Institute's Cog*Works program.</p> 
+      <h3>Main Takeaways</h3>
+      <li>
+        <ul>When analyzing the data, StateAI clearly outperformed in speed, but matched in accuracy. This showed that to have substantial growth, the system does not need to outperform in every aspect, but rather have substantial performance in key areas.</ul>
+        <ul>State based representation was much quicker and less memory intensive than state of the art computer vision models, due to its direct encoding.</ul>
+      </li>
+    <h3>Links</h3>
       <p class = "underline"><a href='https://drive.google.com/file/d/18fEN1cTD4FRjeac_lVROer9xokiAOtXB/view?usp=sharing'>NeurIPS ODI Paper Link</a></p>
       <p class = "underline"><a href='https://drive.google.com/file/d/1O7DX4X5gtHqinijeDGZ3U7j10llWWvtD/view?usp=sharing'>MIT URTC Paper Link</a></p>
     </div>
@@ -159,9 +235,37 @@ body {
   <div class="flip-card-inner">
     <div class="flip-card-front">
         <h1>Choral Cover Song Identification: A Real-World Dataset and Classical-vs-Zero-Shot Evaluation</h1>
+        <img src = "choral.png" alt = "Choral Cover Song Methodology" width = "100" height = "100">
     </div>
     <div class="flip-card-back">
-      <p> An independent computational music research project investigating the identification of choral covers of musical works. Using recordings from the Aves Choir archive (2005-2026), the project develops a real-world evaluation dataset and compares classical approaches with zero-shot methods for identifying shared musical works. Submitted to ICASSP 2027 and currently under review.</p> 
+      <h3>Description</h3>
+      <p> Cover Song Identification is well studied for pop, jazz and
+rock music, but choral and ensemble vocal music remains
+untested despite real, understudied performance variation.
+Using real world, longitudinal, multi-performance choral
+recordings, both a classical evaluation using a chroma vector
+representation coupled with a DTW pipeline with OTI, and a
+zero-shot pretrained embedding were performed to determine
+if existing findings from previous literature hold. These were
+evaluated using recall@k across multiple configurations and
+clip lengths, with statistical significance testing. Where the
+best performing DTW reached 23.7% at recall@1, MERT
+
+reached 59.6%, substantially outperforming the classical ap-
+proach. Additionally, multiple previous findings from the
+
+literature were disproved: the correlation distance was found
+to be outperformed by the cosine distance, and adjusting
+global constraints produced no measurable difference, though
+this uniformity may itself warrant further investigation. This
+establishes a first empirical basis for choral CSI and shows
+pop-cover design choices do not transfer uniformly. Submitted to ICASSP 2027 and currently under review.</p> 
+      <h3>Main Takeaways</h3>
+      <li>
+      <ul> By seeing the difference in performance between the classical and zero-shot approaches, I was able to understand the limitations of traditional methods and the potential of deep learning techniques.</ul>
+     <ul> The variance in results between the pop and choral datasets highlights the need for domain-specific approaches in music information retrieval, and the general power of dataset context within deep-learning.</ul>
+       </li>
+     <h3>Links</h3>
       <p class = "underline"><a href='https://drive.google.com/file/d/1sEu7YtNah7h5P7O4QuiQJ2wi_BDnT2Jr/view?usp=sharing'>Paper Link</a></p>
     </div>
   </div>
@@ -171,9 +275,17 @@ body {
   <div class="flip-card-inner">
     <div class="flip-card-front">
         <h1>Graph Theoretic Analysis of School Transportation Infrastructure </h1>
+        <img src = "bridge.png" alt = "Bride algorithmic analysis" width = "100" height = "100">
     </div>
     <div class="flip-card-back">
-      <p>An independent investigation into the vulnerability of school transportation networks to bridge closures. Using graph representations of bus routes and transportation infrastructure, I applied network analysis measures, including betweenness centrality, PageRank, and eigenvector centrality, to identify potentially critical points in the network and examine their implications for transportation resilience.</p>
+      <h3>Description</h3>
+      <p> An independent investigation fueled by my own struggles with transportation bottlenecks in my local area. I used Neo4j to model the road network in my hometown, and used Betweenness Centrality, PageRank and Eigenvector Centrality to analyze what roads would cause the most disruption in the event of a closure.</p>
+      <h3>Main Takeaways</h3>
+      <li>
+     <ul> I had to learn how to use Neo4j and Cypher, and how to model a real-world road network as a graph. Obtaining this data was a challenge in itself, and I ended up having to manually construct the starting spreadsheet. </ul>
+      <ul> I also had to learn how to interpret the results of the graph analysis, and how to communicate my findings effectively.</ul>
+      <h3>Links</h3>
+      </li>
       <p class = "underline"><a href='https://medium.datadriveninvestor.com/when-one-bridge-closes-the-city-does-too-c5fa24c09894'>Article Link</a></p>
     </div>
   </div>

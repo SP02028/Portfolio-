@@ -38,10 +38,7 @@
       <section aria-labelledby="about" class="mb-12">
         <h2 id="about" class="mb-4 border-b-2 border-accent/20 pb-2 text-3xl font-bold text-accent">About me</h2>
         <p class="max-w-2xl text-lg">
-          Hello! I'm Shanaya, a high school student who loves building practical, efficient tools.
-          From recommendation engines to graph-based modeling to on-device AI systems, I'm always
-          looking for ways to make complex systems feel simple to use. Below are a few projects
-          I've built, broken, and iterated on recently, along with the thinking behind them.
+          Hello! I'm Shanaya, a high school student who has a strong interest in computer science and algorithmic problem-solving. I enjoy tackling problems that require creative reasoning and technical precision. From recommendation engines, to graph-based modeling, to AI tools built to optimize existing workflows, I'm dedicated to improving structure and efficiency in all my projects. In this portfolio, you'll find a selection of my recent work, along with insights into my thought process and the challenges I faced while building these projects.
         </p>
       </section>
 
