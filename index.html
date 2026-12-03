@@ -1,31 +1,25 @@
-Here's a version with the category labels, section subtitles, and gradient-heavy styling removed. The cards stay the same.
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shanaya Pal</title>
+  <title>Maker Portfolio</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     .flip-card { perspective: 1200px; cursor: pointer; }
     .flip-inner {
-      position: relative;
+      display: grid;
       width: 100%;
-      height: 100%;
       transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
       transform-style: preserve-3d;
     }
     .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
     .face {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: 0.75rem;
-      overflow: hidden;
     }
     .face-back { transform: rotateY(180deg); }
     .flip-card:focus-visible .flip-inner { outline: 2px solid #334155; outline-offset: 4px; border-radius: 0.75rem; }
@@ -62,19 +56,19 @@ Here's a version with the category labels, section subtitles, and gradient-heavy
     <section id="projects" class="pb-16">
       <h2 class="mb-8 border-b border-stone-300 pb-3 text-2xl font-bold text-stone-900">Projects</h2>
 
-      <div class="grid gap-6 sm:grid-cols-2">
+      <div class="grid items-start gap-6 sm:grid-cols-2">
 
         <!-- VSAE -->
-        <div class="flip-card h-[440px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+        <div class="flip-card" tabindex="0" onclick="this.classList.toggle('flipped')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
           <div class="flip-inner">
-            <div class="face bg-white border border-stone-200 flex flex-col">
+            <div class="face bg-white border border-stone-200 flex flex-col overflow-hidden">
               <img src="VSAE.png" alt="VSAE recommendation engine results" class="h-44 w-full object-cover bg-stone-200">
               <div class="flex flex-1 items-center p-6">
                 <h3 class="text-xl font-bold text-stone-900">VSAE Recommendation Engine</h3>
               </div>
             </div>
-            <div class="face face-back bg-stone-800 text-stone-200 p-6 overflow-y-auto text-sm leading-relaxed">
+            <div class="face face-back bg-stone-800 text-stone-200 p-6 text-sm leading-relaxed">
               <h4 class="font-semibold text-white">Description</h4>
               <p class="mt-2">A music recommendation tool that helps choir students find repertoire for OMEA Solo &amp; Ensemble competitions. It is built around a specialized repertoire database and is deployed both as a standalone Streamlit app and within the Aves Choir web interface.</p>
 
@@ -94,16 +88,16 @@ Here's a version with the category labels, section subtitles, and gradient-heavy
         </div>
 
         <!-- USACO -->
-        <div class="flip-card h-[440px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+        <div class="flip-card" tabindex="0" onclick="this.classList.toggle('flipped')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
           <div class="flip-inner">
-            <div class="face bg-white border border-stone-200 flex flex-col">
+            <div class="face bg-white border border-stone-200 flex flex-col overflow-hidden">
               <img src="usaco.png" alt="USACO Solutions implementation" class="h-44 w-full object-cover bg-stone-200">
               <div class="flex flex-1 items-center p-6">
                 <h3 class="text-xl font-bold text-stone-900">USACO Solutions</h3>
               </div>
             </div>
-            <div class="face face-back bg-stone-800 text-stone-200 p-6 overflow-y-auto text-sm leading-relaxed">
+            <div class="face face-back bg-stone-800 text-stone-200 p-6 text-sm leading-relaxed">
               <h4 class="font-semibold text-white">Description</h4>
               <p class="mt-2">My solutions to problems from the USA Computing Olympiad (USACO), written entirely in Java because there was little available source code for competitive programming in that language.</p>
 
@@ -127,19 +121,19 @@ Here's a version with the category labels, section subtitles, and gradient-heavy
     <section id="research" class="pb-16">
       <h2 class="mb-8 border-b border-stone-300 pb-3 text-2xl font-bold text-stone-900">Research</h2>
 
-      <div class="grid gap-6 sm:grid-cols-2">
+      <div class="grid items-start gap-6 sm:grid-cols-2">
 
         <!-- DockRepair -->
-        <div class="flip-card h-[440px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+        <div class="flip-card" tabindex="0" onclick="this.classList.toggle('flipped')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
           <div class="flip-inner">
-            <div class="face bg-white border border-stone-200 flex flex-col">
+            <div class="face bg-white border border-stone-200 flex flex-col overflow-hidden">
               <img src="docker.png" alt="DockRepair methodology" class="h-44 w-full object-cover bg-stone-200">
               <div class="flex flex-1 items-center p-6">
                 <h3 class="text-xl font-bold text-stone-900">DockRepair: Evaluating Safe Abstention in Agentic Docker Compose Remediation</h3>
               </div>
             </div>
-            <div class="face face-back bg-stone-800 text-stone-200 p-6 overflow-y-auto text-sm leading-relaxed">
+            <div class="face face-back bg-stone-800 text-stone-200 p-6 text-sm leading-relaxed">
               <h4 class="font-semibold text-white">Description</h4>
               <p class="mt-2">DockRepair is a deterministic system for repairing declared Docker Compose dependencies. It compares the Compose configuration with live Docker state, searches for a low-risk repair, and checks the result after every action. If the evidence doesn't support a safe repair, it stops and reports the problem.</p>
               <p class="mt-3">Across twelve dependency failures (ten repetitions each), it restored all 70 repairable trials and safely stopped in all 50 outside its action set. It averaged 7.2 seconds and used no model tokens.</p>
@@ -160,16 +154,16 @@ Here's a version with the category labels, section subtitles, and gradient-heavy
         </div>
 
         <!-- StateAI -->
-        <div class="flip-card h-[440px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+        <div class="flip-card" tabindex="0" onclick="this.classList.toggle('flipped')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
           <div class="flip-inner">
-            <div class="face bg-white border border-stone-200 flex flex-col">
+            <div class="face bg-white border border-stone-200 flex flex-col overflow-hidden">
               <img src="file.png" alt="StateAI methodology" class="h-44 w-full object-cover bg-stone-200">
               <div class="flex flex-1 items-center p-6">
                 <h3 class="text-xl font-bold text-stone-900">Selective On-Device File Routing (StateAI)</h3>
               </div>
             </div>
-            <div class="face face-back bg-stone-800 text-stone-200 p-6 overflow-y-auto text-sm leading-relaxed">
+            <div class="face face-back bg-stone-800 text-stone-200 p-6 text-sm leading-relaxed">
               <h4 class="font-semibold text-white">Description</h4>
               <p class="mt-2">StateAI is a local file router for user-defined folder taxonomies. It compares a file's semantic record with the descriptions and examples of each folder, and it can leave a file unresolved when no folder fits.</p>
               <p class="mt-3">On a locked evaluation of 419 tasks, it reached 0.8878 action accuracy and 0.9020 abstention F1, averaging 21.69 ms per task. It's a compact, local option with no external API calls.</p>
@@ -190,16 +184,16 @@ Here's a version with the category labels, section subtitles, and gradient-heavy
         </div>
 
         <!-- Choral CSI -->
-        <div class="flip-card h-[440px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+        <div class="flip-card" tabindex="0" onclick="this.classList.toggle('flipped')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
           <div class="flip-inner">
-            <div class="face bg-white border border-stone-200 flex flex-col">
+            <div class="face bg-white border border-stone-200 flex flex-col overflow-hidden">
               <img src="choral.png" alt="Choral cover song identification methodology" class="h-44 w-full object-cover bg-stone-200">
               <div class="flex flex-1 items-center p-6">
                 <h3 class="text-xl font-bold text-stone-900">Choral Cover Song Identification</h3>
               </div>
             </div>
-            <div class="face face-back bg-stone-800 text-stone-200 p-6 overflow-y-auto text-sm leading-relaxed">
+            <div class="face face-back bg-stone-800 text-stone-200 p-6 text-sm leading-relaxed">
               <h4 class="font-semibold text-white">Description</h4>
               <p class="mt-2">Cover song identification is well studied for pop, jazz, and rock, but choral music hadn't been tested. Using longitudinal, multi-performance recordings, I compared a classical pipeline (chroma vectors with DTW and OTI) against a zero-shot pretrained embedding.</p>
               <p class="mt-3">The best DTW configuration reached 23.7% recall@1, while MERT reached 59.6%. Several pop-derived findings also didn't transfer, such as cosine distance outperforming correlation distance.</p>
@@ -219,16 +213,16 @@ Here's a version with the category labels, section subtitles, and gradient-heavy
         </div>
 
         <!-- Bridge / Graph -->
-        <div class="flip-card h-[440px]" tabindex="0" onclick="this.classList.toggle('flipped')"
+        <div class="flip-card" tabindex="0" onclick="this.classList.toggle('flipped')"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
           <div class="flip-inner">
-            <div class="face bg-white border border-stone-200 flex flex-col">
+            <div class="face bg-white border border-stone-200 flex flex-col overflow-hidden">
               <img src="bridge.png" alt="Bridge algorithmic analysis" class="h-44 w-full object-cover bg-stone-200">
               <div class="flex flex-1 items-center p-6">
                 <h3 class="text-xl font-bold text-stone-900">Graph Theoretic Analysis of School Transportation Infrastructure</h3>
               </div>
             </div>
-            <div class="face face-back bg-stone-800 text-stone-200 p-6 overflow-y-auto text-sm leading-relaxed">
+            <div class="face face-back bg-stone-800 text-stone-200 p-6 text-sm leading-relaxed">
               <h4 class="font-semibold text-white">Description</h4>
               <p class="mt-2">An independent investigation sparked by transportation bottlenecks in my hometown. I modeled the local road network in Neo4j and used Betweenness Centrality, PageRank, and Eigenvector Centrality to find which roads would cause the most disruption if closed.</p>
 
@@ -269,4 +263,3 @@ Here's a version with the category labels, section subtitles, and gradient-heavy
 
 </body>
 </html>
-```
