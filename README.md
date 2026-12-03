@@ -13,7 +13,7 @@ algorithmic problem-solving, and applied AI.
 You can access it at: https://sp02028.github.io/Portfolio-/
 ## Built With
 
-- HTML and [Tailwind CSS](https://tailwindcss.com) (via the browser CDN)
+- HTML and [Tailwind CSS](https://tailwindcss.com) 
 - [Font Awesome](https://fontawesome.com) icons
 
 ## Running Locally
